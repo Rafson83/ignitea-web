@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
+import { LEGAL_UI_COPY } from "@/lib/legal";
 import {
   briefToMarkdown,
   generateDeterministicBrief,
@@ -56,6 +57,7 @@ export function VirtualAdvisor({ locale, dict }: VirtualAdvisorProps) {
   const [copied, setCopied] = useState(false);
   const [briefSent, setBriefSent] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const legalUi = LEGAL_UI_COPY[locale];
 
   useEffect(() => {
     setForm((prev) => ({ ...prev, locale }));
@@ -133,7 +135,10 @@ export function VirtualAdvisor({ locale, dict }: VirtualAdvisorProps) {
 
   async function handleCopyMarkdown() {
     if (!brief) return;
-    const md = briefToMarkdown(brief, dict.advisor.briefDoc);
+    const md = briefToMarkdown(brief, dict.advisor.briefDoc, {
+      disclaimer: legalUi.briefLegalDisclaimer,
+      aiDisclosure: legalUi.briefAiDisclosure,
+    });
     try {
       await navigator.clipboard.writeText(md);
       setCopied(true);
@@ -143,7 +148,10 @@ export function VirtualAdvisor({ locale, dict }: VirtualAdvisorProps) {
 
   function handleDownloadMarkdown() {
     if (!brief) return;
-    const md = briefToMarkdown(brief, dict.advisor.briefDoc);
+    const md = briefToMarkdown(brief, dict.advisor.briefDoc, {
+      disclaimer: legalUi.briefLegalDisclaimer,
+      aiDisclosure: legalUi.briefAiDisclosure,
+    });
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -395,16 +403,21 @@ export function VirtualAdvisor({ locale, dict }: VirtualAdvisorProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111827]">
+                <label htmlFor="advisor-goals" className="block text-xs font-semibold text-[#111827]">
                   {dict.advisor.fields.goals}
                 </label>
                 <textarea
+                  id="advisor-goals"
                   rows={3}
+                  maxLength={800}
                   value={form.goals}
                   onChange={(e) => setForm({ ...form, goals: e.target.value })}
                   placeholder={dict.advisor.fields.goalsPlaceholder}
                   className="mt-1.5 w-full resize-none rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-3 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none focus:border-[#EA580C] focus:bg-white focus:ring-2 focus:ring-[#EA580C]/20"
                 />
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#6B7280]">
+                  {legalUi.advisorPrivacyWarning}
+                </p>
               </div>
             </div>
           )}
@@ -811,6 +824,12 @@ export function VirtualAdvisor({ locale, dict }: VirtualAdvisorProps) {
                     ))}
                   </ol>
                 </div>
+              </div>
+
+              {/* Legal & AI Transparency Notice */}
+              <div className="mt-7 space-y-1.5 rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] p-4 text-[11px] leading-relaxed text-[#6B7280]">
+                <p>{legalUi.briefLegalDisclaimer}</p>
+                {brief.engine === "gemini-ai" && <p>{legalUi.briefAiDisclosure}</p>}
               </div>
 
               {/* Handoff Action */}

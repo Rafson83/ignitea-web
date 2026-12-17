@@ -260,7 +260,7 @@ export const es: Dictionary = {
     modeSmart: "Motor Estratégico Ignitea (listo)",
     modeAi: "Enriquecimiento Gemini IA (activo)",
     modeAiHint:
-      "Modo híbrido: el cálculo y la estructura funcionan al instante de forma local; añadiendo GEMINI_API_KEY en .env.local se activa el análisis narrativo con Gemini IA.",
+      "El cálculo y la estructura funcionan al instante; cuando el modo IA está activo, el resumen se adapta mediante un modelo de lenguaje. Todas las cifras son orientativas.",
     steps: {
       business: "1. Tu empresa",
       scope: "2. Qué construimos",

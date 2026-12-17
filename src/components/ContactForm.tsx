@@ -1,10 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
+import { LEGAL_UI_COPY } from "@/lib/legal";
 
 interface ContactFormProps {
+  locale: Locale;
   dict: Dictionary;
 }
 
@@ -23,7 +27,8 @@ function isValidEmailOrPhone(value: string): boolean {
   return digits.length >= 7 && digits.length <= 15 && /^[+\d\s().-]+$/.test(trimmed);
 }
 
-export function ContactForm({ dict }: ContactFormProps) {
+export function ContactForm({ locale, dict }: ContactFormProps) {
+  const legalUi = LEGAL_UI_COPY[locale];
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [contactChannel, setContactChannel] = useState("");
@@ -260,6 +265,17 @@ export function ContactForm({ dict }: ContactFormProps) {
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
+
+      <p className="mt-4 text-[11px] leading-relaxed text-[#6B7280]">
+        {legalUi.formPrivacyPrefix}{" "}
+        <Link
+          href={`/${locale}/privacy`}
+          className="font-medium text-[#4B5563] underline underline-offset-2 hover:text-[#EA580C]"
+        >
+          {legalUi.formPrivacyLink}
+        </Link>
+        .
+      </p>
     </form>
   );
 }

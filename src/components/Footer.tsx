@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/lib/dictionaries";
+import { LEGAL_UI_COPY } from "@/lib/legal";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { IgniteaLogo } from "./IgniteaLogo";
 
@@ -12,6 +13,7 @@ interface FooterProps {
 
 export function Footer({ locale, dict }: FooterProps) {
   const year = new Date().getFullYear();
+  const legalLabel = LEGAL_UI_COPY[locale].legalNavLabel;
 
   return (
     <footer className="no-print border-t border-[#E5E7EB] bg-white">
@@ -19,7 +21,11 @@ export function Footer({ locale, dict }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <Link href={`/${locale}`} className="inline-flex">
+            <Link
+              href={`/${locale}`}
+              aria-label={`Ignitea — ${dict.meta.title}`}
+              className="inline-flex"
+            >
               <IgniteaLogo />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#4B5563]">
@@ -35,9 +41,9 @@ export function Footer({ locale, dict }: FooterProps) {
 
           {/* Landing sections */}
           <div className="md:col-span-2">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
               {dict.footer.navigationTitle}
-            </h3>
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#111827]">
               <li>
                 <Link href={`/${locale}#idea`} className="transition-colors hover:text-[#EA580C]">
@@ -67,9 +73,9 @@ export function Footer({ locale, dict }: FooterProps) {
 
           {/* Agency resources */}
           <div className="md:col-span-2">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
               {dict.footer.pagesTitle}
-            </h3>
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#111827]">
               <li>
                 <Link
@@ -100,22 +106,30 @@ export function Footer({ locale, dict }: FooterProps) {
                   {dict.footer.privacy}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={`/${locale}/legal`}
+                  className="transition-colors hover:text-[#EA580C]"
+                >
+                  {legalLabel}
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Contact */}
           <div className="md:col-span-3">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
               {dict.footer.contactTitle}
-            </h3>
+            </p>
             <div className="mt-4 space-y-3 text-sm">
               <a
                 href="mailto:kontakt@ignitea.pl"
                 className="inline-flex items-center gap-2 font-semibold text-[#111827] transition-colors hover:text-[#EA580C]"
               >
-                <Mail className="h-4 w-4 text-[#EA580C]" />
+                <Mail className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
                 <span>kontakt@ignitea.pl</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#9CA3AF]" aria-hidden="true" />
               </a>
               <p className="font-mono text-xs text-[#6B7280]">ignitea.pl</p>
               <p className="text-xs leading-relaxed text-[#4B5563]">
@@ -129,12 +143,20 @@ export function Footer({ locale, dict }: FooterProps) {
           <p>
             © {year} Ignitea.pl. {dict.footer.rights}
           </p>
-          <Link
-            href={`/${locale}/privacy`}
-            className="font-medium text-[#4B5563] underline decoration-[#E5E7EB] underline-offset-4 transition-colors hover:text-[#EA580C]"
-          >
-            {dict.footer.privacy}
-          </Link>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href={`/${locale}/legal`}
+              className="font-medium text-[#4B5563] underline decoration-[#E5E7EB] underline-offset-4 transition-colors hover:text-[#EA580C]"
+            >
+              {legalLabel}
+            </Link>
+            <Link
+              href={`/${locale}/privacy`}
+              className="font-medium text-[#4B5563] underline decoration-[#E5E7EB] underline-offset-4 transition-colors hover:text-[#EA580C]"
+            >
+              {dict.footer.privacy}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

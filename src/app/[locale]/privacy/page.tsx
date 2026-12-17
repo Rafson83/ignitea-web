@@ -3,19 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { isValidLocale, type Locale } from "@/lib/i18n";
-import { getDictionary } from "@/lib/dictionaries";
+import { getPrivacyDocument, LEGAL_UI_COPY } from "@/lib/legal";
+import { IS_UNDER_CONSTRUCTION } from "@/lib/site-config";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  if (IS_UNDER_CONSTRUCTION) return {};
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
-  const dict = getDictionary(locale);
+  const doc = getPrivacyDocument(locale);
   return {
-    title: dict.meta.privacyTitle,
-    description: dict.privacy.intro,
+    title: doc.metaTitle,
+    description: doc.metaDescription,
   };
 }
 
@@ -26,9 +28,11 @@ export default async function PrivacyPage({
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
+  if (IS_UNDER_CONSTRUCTION) return null;
 
   const typedLocale: Locale = locale;
-  const dict = getDictionary(typedLocale);
+  const doc = getPrivacyDocument(typedLocale);
+  const ui = LEGAL_UI_COPY[typedLocale];
 
   return (
     <div className="mx-auto max-w-3xl px-5 pb-24 pt-12 sm:px-6 lg:px-8 lg:pt-16">
@@ -41,18 +45,31 @@ export default async function PrivacyPage({
       </Link>
 
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
-        {dict.privacy.title}
+        {doc.title}
       </h1>
-      <p className="mt-2 font-mono text-xs text-[#6B7280]">{dict.privacy.updated}</p>
-      <p className="mt-6 text-base leading-relaxed text-[#4B5563]">{dict.privacy.intro}</p>
+      <p className="mt-2 font-mono text-xs text-[#6B7280]">{doc.updated}</p>
+      <p className="mt-6 text-base leading-relaxed text-[#4B5563]">{doc.intro}</p>
 
       <div className="mt-10 space-y-6">
-        {dict.privacy.sections.map((sec) => (
+        {doc.sections.map((sec) => (
           <section key={sec.heading} className="ignitea-card rounded-2xl p-6">
             <h2 className="text-lg font-bold text-[#111827]">{sec.heading}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">{sec.body}</p>
+            <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-[#4B5563]">
+              {sec.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </section>
         ))}
+      </div>
+
+      <div className="mt-10 border-t border-[#E5E7EB] pt-6 text-xs text-[#6B7280]">
+        <Link
+          href={`/${typedLocale}/legal`}
+          className="font-semibold text-[#111827] underline decoration-[#E5E7EB] underline-offset-4 transition-colors hover:text-[#EA580C]"
+        >
+          {ui.legalNavLabel}
+        </Link>
       </div>
     </div>
   );

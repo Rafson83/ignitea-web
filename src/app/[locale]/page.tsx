@@ -19,7 +19,9 @@ import { HeroFlowDemo } from "@/components/HeroFlowDemo";
 import { TimeSavingsDemo } from "@/components/TimeSavingsDemo";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd, buildWebSiteJsonLd } from "@/components/JsonLd";
 import { BLOG_ARTICLES } from "@/data/blog";
+import { IS_UNDER_CONSTRUCTION } from "@/lib/site-config";
 
 export default async function HomePage({
   params,
@@ -28,6 +30,7 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
+  if (IS_UNDER_CONSTRUCTION) return null;
 
   const typedLocale: Locale = locale;
   const dict = getDictionary(typedLocale);
@@ -46,6 +49,8 @@ export default async function HomePage({
 
   return (
     <>
+      <JsonLd data={buildWebSiteJsonLd(typedLocale, dict.meta.description)} />
+
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden border-b border-[#E5E7EB] bg-[#FAFAFA]">
         {/* Very subtle warm light glow behind hero */}
@@ -393,13 +398,16 @@ export default async function HomePage({
                       {content.excerpt}
                     </p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#E5E7EB] pt-4 text-xs">
-                      <span className="text-[#6B7280]">{formatDate(article.publishedAt)}</span>
+                      <time dateTime={article.publishedAt} className="text-[#6B7280]">
+                        {formatDate(article.publishedAt)}
+                      </time>
                       <Link
                         href={`/${typedLocale}/blog/${article.slug}`}
+                        aria-label={`${dict.blogSection.readArticle}: ${content.title}`}
                         className="inline-flex items-center gap-1 font-semibold text-[#111827] hover:text-[#EA580C]"
                       >
                         <span>{dict.blogSection.readArticle}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </article>
@@ -445,7 +453,7 @@ export default async function HomePage({
               </div>
 
               <div className="lg:col-span-7">
-                <ContactForm dict={dict} />
+                <ContactForm locale={typedLocale} dict={dict} />
               </div>
             </div>
           </div>

@@ -14,6 +14,7 @@ export interface BlogArticle {
     {
       categoryLabel: string;
       title: string;
+      imageAlt: string;
       excerpt: string;
       takeaways: string[];
       sections: Array<{
@@ -34,35 +35,37 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Rafał Wielgus",
     locales: {
       pl: {
-        categoryLabel: "AI w Biznesie",
-        title: "5 wdrożeń AI dla małych i średnich firm, które zwracają się w mniej niż kwartał",
+        categoryLabel: "AI w biznesie",
+        title: "5 wdrożeń AI w małej firmie, które potrafią się zwrócić w jeden kwartał",
+        imageAlt:
+          "Automatyzacja procesów biznesowych z użyciem AI w MŚP — wirtualny doradca ofertowy i baza wiedzy RAG",
         excerpt:
-          "Zamiast kosztownych eksperymentów — sprawdź konkretne automatyzacje AI, od wirtualnego doradcy ofertowego po firmową bazę wiedzy RAG.",
+          "Bez drogich eksperymentów i półrocznych badań. Sprawdź konkretne wdrożenia AI, które od pierwszych tygodni oddają zespołowi godziny pracy.",
         takeaways: [
-          "Najwyższy ROI w MŚP dają procesy powtarzalne: kwalifikacja zapytań, przygotowanie briefów i wyszukiwanie wiedzy wewnętrznej.",
-          "Dobre wdrożenie AI nie wymaga wymiany całego oprogramowania — wystarczy cienka warstwa zintegrowana z obecną stroną lub CRM.",
-          "Zawsze projektuj mechanizm weryfikacji przez człowieka (human-in-the-loop) przed wysłaniem finalnej oferty.",
+          "Najszybciej zwraca się to, co dziś powtarzacie w kółko: wstępna ocena zapytań, składanie wycen i szukanie informacji w starych plikach.",
+          "Nie musisz wyrzucać obecnego CRM ani strony. Wystarczy dobrze wpięta warstwa AI, która dogaduje się z tym, co już masz.",
+          "Finalną ofertę zawsze powinien zaakceptować człowiek. AI przygotowuje 80% roboty, a Ty masz spokój i pełną kontrolę.",
         ],
         sections: [
           {
-            heading: "Dlaczego większość projektów AI w MŚP nie dochodzi do produkcji?",
+            heading: "Dlaczego tyle projektów AI w MŚP kończy się na testach?",
             paragraphs: [
-              "Właściciele firm często zaczynają od pytania «jakiego modelu użyć?», zamiast «gdzie nasz zespół traci dziś 10 godzin tygodniowo?». Sztuczna inteligencja jest narzędziem operacyjnym — powinna skracać ścieżkę od zapytania klienta do podpisanej umowy.",
-              "W Ignitea zaczynamy każdy projekt od audytu jednego wąskiego gardła. Dzięki temu pierwsze działające wdrożenie trafia na produkcję w 3 do 5 tygodni, a nie po półrocznym projekcie badawczym.",
+              "Wielu właścicieli zaczyna od złego pytania. Zastanawiają się, który model językowy jest dziś najmodniejszy, zamiast zapytać ludzi w biurze, przy jakiej głupiej robocie tracą co tydzień 10 godzin. AI ma sens tylko wtedy, gdy skraca drogę od pierwszego maila klienta do podpisanej umowy.",
+              "W Ignitea bierzemy na warsztat jedno konkretne wąskie gardło. Nie robimy wielkiego projektu badawczego na pół roku. Dzięki temu pierwsze działające narzędzie trafia do zespołu po 3 do 5 tygodniach i od razu widać, czy zarabia na siebie.",
             ],
           },
           {
-            heading: "Wirtualny doradca ofertowy na stronie WWW",
+            heading: "Wirtualny doradca ofertowy zamiast pustego formularza",
             paragraphs: [
-              "Klasyczny formularz «Imię, e-mail, wiadomość» generuje zaledwie ułamek wartościowych zapytań. Klient B2B potrzebuje natychmiastowej orientacji: czy jego projekt ma sens, jaki będzie szacunkowy budżet i ile potrwa realizacja.",
-              "Interaktywny doradca przeprowadza go przez 4 konkretne pytania, generuje uporządkowany brief ofertowy PDF i przekazuje zespołowi sprzedaży pełny kontekst jeszcze przed pierwszą rozmową telefoniczną.",
+              "Zwykły formularz «Imię, mail, wiadomość» zostawia klienta samemu sobie. Przedsiębiorca, który szuka wykonawcy o 21:00, nie chce czekać trzech dni na odpowiedź, żeby usłyszeć: «proszę doprecyzować zakres». Chce wiedzieć od razu, czy jego pomysł ma sens i na jaki rząd kosztów się szykować.",
+              "Dobry doradca na stronie zadaje cztery sensowne pytania, układa z tego brief w PDF i wrzuca gotowe podsumowanie do Twojego handlowca. Pierwsza rozmowa telefoniczna przestaje być wywiadem od zera.",
             ],
           },
           {
-            heading: "Firmowy asystent wiedzy (RAG) oraz automatyzacja CRM",
+            heading: "Firmowa wyszukiwarka wiedzy (RAG) i porządek w CRM",
             paragraphs: [
-              "Firmy usługowe i produkcyjne gromadzą setki kart katalogowych, regulaminów i wycen z poprzednich lat. Wyszukiwarka RAG pozwala pracownikom zadawać pytania naturalnym językiem i otrzymywać odpowiedzi wyłącznie na podstawie zatwierdzonych dokumentów z podanym źródłem.",
-              "Połączenie takiej bazy z automatycznym podsumowywaniem zapytań e-mail w CRM potrafi odzyskać od 5 do 8 godzin pracy na osobę tygodniowo.",
+              "W firmach usługowych i produkcyjnych wiedza leży wszędzie: w PDF-ach z cennikami, w starych ofertach, na dysku sieciowym sprzed trzech lat. Prywatna wyszukiwarka RAG pozwala wpisać pytanie zwykłym językiem i w sekundę dostać odpowiedź opartą wyłącznie na zatwierdzonych dokumentach, z podanym numerem strony.",
+              "Kiedy dołożysz do tego automatyczne streszczanie długich maili od klientów w CRM, jedna osoba w zespole spokojnie odzyskuje od 5 do 8 godzin tygodniowo.",
             ],
           },
         ],
@@ -70,6 +73,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       en: {
         categoryLabel: "Applied AI",
         title: "5 Practical AI Implementations for SMBs That Pay Back Within One Quarter",
+        imageAlt:
+          "Applied AI workflows for SMBs featuring automated proposal scoping and private RAG knowledge search",
         excerpt:
           "Skip expensive R&D experiments. Here are concrete AI workflows—from virtual proposal advisors to private RAG knowledge bases—that deliver measurable ROI.",
         takeaways: [
@@ -104,6 +109,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       de: {
         categoryLabel: "KI im Mittelstand",
         title: "5 praxisnahe KI-Projekte für KMU, die sich in weniger als einem Quartal rechnen",
+        imageAlt:
+          "Praxisnahe KI-Automatisierung für KMU mit virtuellem Angebotsberater und interner RAG-Wissenssuche",
         excerpt:
           "Statt teurer Experimente: Konkrete KI-Workflows vom virtuellen Angebotsberater bis zur internen Wissensdatenbank (RAG) mit klarem ROI.",
         takeaways: [
@@ -138,6 +145,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       es: {
         categoryLabel: "IA Aplicada",
         title: "5 implementaciones de IA para pymes que se amortizan en menos de un trimestre",
+        imageAlt:
+          "Flujos prácticos de inteligencia artificial para pymes con asesor virtual de presupuestos y búsqueda RAG",
         excerpt:
           "Sin experimentos costosos: flujos reales de IA —desde asesores virtuales de presupuestos hasta bases de conocimiento RAG— con retorno medible.",
         takeaways: [
@@ -180,28 +189,30 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Ignitea Engineering",
     locales: {
       pl: {
-        categoryLabel: "Aplikacje Webowe",
-        title: "Kiedy arkusz Excel przestaje wystarczać? Przewodnik po dedykowanych aplikacjach webowych",
+        categoryLabel: "Aplikacje webowe",
+        title: "Kiedy Excel przestaje wystarczać? Przewodnik po własnej aplikacji webowej",
+        imageAlt:
+          "Nowoczesny panel aplikacji webowej dla MŚP zastępujący rozproszone arkusze kalkulacyjne Excel",
         excerpt:
-          "Rozpoznaj 4 sygnały, że Twoja firma traci marżę przez ręczne procesy i zobacz, jak mądrze zaplanować pierwszą wersję aplikacji (MVP).",
+          "Cztery wyraźne znaki, że ręczne arkusze zaczynają zjadać Twoją marżę, i prosty sposób na zaplanowanie pierwszej wersji aplikacji bez przepalania budżetu.",
         takeaways: [
-          "Jeśli ten sam plik otwiera więcej niż 4 osoby naraz lub dane trzeba kopiować ręcznie między narzędziami — czas na aplikację webową.",
-          "Nie buduj wszystkiego od razu: dobrze zaprojektowane MVP rozwiązuje 80% problemu w 4–6 tygodni.",
-          "Nowoczesny stos Next.js + TypeScript minimalizuje koszt utrzymania i ułatwia przyszłą rozbudowę.",
+          "Jeśli ten sam arkusz otwierają codziennie więcej niż cztery osoby albo ciągle kopiujecie dane ręcznie między programami, czas na własny panel.",
+          "Nie buduj od razu kombajnu. Rozsądne MVP załatwia 80% bólu głowy w 4 do 6 tygodni.",
+          "Nowoczesny zestaw Next.js i TypeScript jest tani w utrzymaniu i nie zamyka Ci drogi do późniejszej rozbudowy.",
         ],
         sections: [
           {
-            heading: "Ukryty koszt «darmowych» arkuszy kalkulacyjnych",
+            heading: "Ile naprawdę kosztuje «darmowy» arkusz kalkulacyjny",
             paragraphs: [
-              "Excel i Google Sheets są świetne do startu biznesu, ale przy 10–30 pracownikach zaczynają generować ukryte straty: pomyłki w wycenach, brak historii zmian i konieczność ręcznego tworzenia raportów dla klientów.",
-              "Dedykowana aplikacja webowa działa w przeglądarce, wymusza spójność danych i daje klientom elegancki portal samoobsługowy 24/7.",
+              "Na początku działalności Excel i Google Sheets są nie do pobicia. Problem zaczyna się przy 10 czy 20 osobach w firmie. Ktoś nadpisze formułę w cenniku, ktoś inny wyśle klientowi zeszłoroczną wersję pliku o nazwie «Oferta_FINAL_v3», a w piątek po południu pół zespołu składa ręczny raport.",
+              "Własna aplikacja webowa działa po prostu w przeglądarce. Pilnuje poprawności danych, zapisuje historię zmian i daje klientowi czysty panel, w którym sam sprawdzi status zamówienia o dowolnej porze.",
             ],
           },
           {
-            heading: "Jak zaprojektować bezpieczne MVP w 6 tygodni",
+            heading: "Jak zaplanować pierwszą wersję (MVP) w sześć tygodni",
             paragraphs: [
-              "Kluczem jest bezkompromisowa priorytetyzacja. Zamiast 30 funkcji wybieramy 3 kluczowe przepływy pracy — np. logowanie klienta, kalkulator zamówienia oraz automatyczne generowanie PDF i synchronizację faktur.",
-              "Po uruchomieniu pierwszej wersji zbieramy realny feedback użytkowników i rozwijamy tylko to, co faktycznie zwiększa przychód lub oszczędza czas.",
+              "Najdroższy błąd to dopisywanie trzydziestu funkcji «na wszelki wypadek». Na start wybieramy maksymalnie trzy rzeczy, które codziennie bolą najbardziej: na przykład logowanie klienta, kalkulator zamówienia oraz automatyczne PDF-y spięte z fakturowaniem.",
+              "Gdy ludzie zaczną na tym pracować, sami powiedzą, czego im brakuje. Rozwijasz tylko to, co ma sens, zamiast zgadywać na papierze.",
             ],
           },
         ],
@@ -209,6 +220,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       en: {
         categoryLabel: "Web Applications",
         title: "When Spreadsheets Hold You Back: A Pragmatic Guide to Custom Web Apps for SMBs",
+        imageAlt:
+          "Custom SMB web application dashboard built to replace fragmented spreadsheets and manual reporting",
         excerpt:
           "Spot the 4 warning signs that manual spreadsheets are eroding your margin—and learn how to scope a focused MVP in 4 to 6 weeks.",
         takeaways: [
@@ -236,6 +249,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       de: {
         categoryLabel: "Webanwendungen",
         title: "Wann Excel-Tabellen teuer werden: Leitfaden für individuelle Web-Apps im Mittelstand",
+        imageAlt:
+          "Dashboard einer maßgeschneiderten Web-App für den Mittelstand als Ersatz für manuelle Excel-Tabellen",
         excerpt:
           "Erkennen Sie die 4 Anzeichen dafür, dass manuelle Tabellen Ihre Marge kosten – und wie Sie ein fokussiertes MVP in 4 bis 6 Wochen planen.",
         takeaways: [
@@ -263,6 +278,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       es: {
         categoryLabel: "Aplicaciones Web",
         title: "Cuándo las hojas de cálculo frenan tu empresa: guía práctica de apps web a medida",
+        imageAlt:
+          "Panel de una aplicación web a medida para pymes que centraliza procesos antes gestionados en hojas de cálculo",
         excerpt:
           "Identifica 4 señales de que los procesos manuales restan margen y aprende a definir un MVP sólido en 4 a 6 semanas.",
         takeaways: [
@@ -298,27 +315,29 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Ignitea Strategy",
     locales: {
       pl: {
-        categoryLabel: "Strategia & SEO",
-        title: "Wielojęzyczna strona (PL, EN, DE, ES): jak zdobywać klientów B2B w całej Europie",
+        categoryLabel: "Strategia i SEO",
+        title: "Strona w 4 językach (PL, EN, DE, ES): jak sprzedawać B2B za granicą bez wstydu",
+        imageAlt:
+          "Architektura wielojęzycznej strony B2B w wersjach PL, EN, DE i ES zoptymalizowanej pod międzynarodowe SEO",
         excerpt:
-          "Dlaczego automatyczny widget tłumacza szkodzi konwersji i jak poprawna architektura URL + lokalizacja treści otwierają rynki DACH i Hiszpanii.",
+          "Dlaczego automatyczna wtyczka tłumacza odstrasza niemieckich i hiszpańskich klientów oraz jak ułożyć strukturę strony, żeby Google zaczął ją widzieć za granicą.",
         takeaways: [
-          "Dedykowane ścieżki URL (/pl, /en, /de, /es) są fundamentem indeksacji w lokalnych wynikach Google.",
-          "Lokalizacja to nie dosłowne tłumaczenie — w Niemczech kluczowe są konkretne liczby i certyfikaty, a w Hiszpanii relacja i jasny proces.",
-          "Szybkość strony (Core Web Vitals) bezpośrednio wpływa na koszt kampanii Google Ads i zaufanie decydentów.",
+          "Osobne adresy URL (/pl, /en, /de, /es) to podstawa, jeśli chcesz pojawiać się w lokalnych wynikach Google w Niemczech czy Hiszpanii.",
+          "Dobra lokalizacja to coś więcej niż słownik. Klient z Niemiec szuka twardych liczb i norm, a w Hiszpanii często liczy się jasny kontakt i ludzkie podejście.",
+          "Szybkość ładowania przekłada się wprost na cenę kliknięcia w Google Ads i na to, czy decydent w ogóle doczyta ofertę do końca.",
         ],
         sections: [
           {
-            heading: "Architektura techniczna pod cztery rynki",
+            heading: "Techniczny fundament pod cztery europejskie rynki",
             paragraphs: [
-              "Wiele firm montuje prostą wtyczkę tłumaczącą w locie. Dla wyszukiwarek taka strona często w ogóle nie istnieje w języku niemieckim czy hiszpańskim, a błędy językowe natychmiast obniżają wiarygodność marki premium.",
-              "W Next.js tworzymy dedykowane, statycznie generowane ścieżki dla każdego języka, z osobnymi metadanymi SEO, dopasowaną walutą (PLN/EUR) oraz naturalną terminologią branżową.",
+              "Wciąż często widuję świetne polskie firmy, które wrzucają na stronę darmowy widget tłumaczący w locie. Dla Google taka niemiecka wersja bywa niemal niewidoczna, a pokraczne tłumaczenie terminów branżowych od razu psuje wrażenie u poważnego kupca.",
+              "W Next.js stawiamy osobne, szybkie ścieżki dla każdego języka, z własnymi opisami SEO, walutą (PLN lub EUR) i językiem, jakim naprawdę posługują się ludzie w danej branży.",
             ],
           },
           {
-            heading: "Spójność doświadczenia od pierwszego kliknięcia do briefu",
+            heading: "Jeden język od pierwszego kliknięcia do wyceny",
             paragraphs: [
-              "Najlepszy efekt sprzedażowy pojawia się wtedy, gdy cały lejek — od artykułów blogowych, przez studia przypadków, aż po wirtualnego doradcę ofertowego — działa natywnie w języku klienta.",
+              "Zapytania z zagranicy rosną najbardziej wtedy, gdy nic po drodze nie zgrzyta. Klient czyta artykuł po niemiecku, ogląda realizacje po niemiecku i w tym samym języku wyklikuje brief ofertowy u doradcy.",
             ],
           },
         ],
@@ -326,6 +345,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       en: {
         categoryLabel: "Strategy & SEO",
         title: "Multilingual Websites (PL, EN, DE, ES): Winning B2B Clients Across Europe",
+        imageAlt:
+          "Multilingual B2B website architecture localized for PL, EN, DE, and ES markets with clean SEO routing",
         excerpt:
           "Why browser translation widgets hurt conversion—and how clean URL routing and cultural localization unlock DACH and Spanish markets.",
         takeaways: [
@@ -352,6 +373,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       de: {
         categoryLabel: "Strategie & SEO",
         title: "Mehrsprachige Websites (PL, EN, DE, ES): B2B-Kunden europaweit überzeugen",
+        imageAlt:
+          "Mehrsprachige B2B-Website-Architektur für die Märkte PL, EN, DE und ES mit sauberem internationalen SEO",
         excerpt:
           "Warum automatische Übersetzungs-Widgets die Konversion bremsen – und wie saubere URL-Strukturen neue Märkte erschließen.",
         takeaways: [
@@ -378,6 +401,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       es: {
         categoryLabel: "Estrategia y SEO",
         title: "Sitios web multilingües (PL, EN, DE, ES): cómo captar clientes B2B en toda Europa",
+        imageAlt:
+          "Arquitectura de sitio web B2B multilingüe en PL, EN, DE y ES optimizada para SEO internacional",
         excerpt:
           "Por qué los traductores automáticos frenan la conversión y cómo una arquitectura de rutas por idioma abre nuevos mercados europeos.",
         takeaways: [
@@ -412,21 +437,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     author: "Rafał Wielgus",
     locales: {
       pl: {
-        categoryLabel: "Strategia & Design",
-        title: "Dlaczego minimalistyczny styl editorial sprzedaje lepiej niż przeładowane strony agencyjne",
+        categoryLabel: "Strategia i design",
+        title: "Dlaczego spokojny, czysty design sprzedaje w B2B lepiej niż fajerwerki",
+        imageAlt:
+          "Jasna kompozycja editorial dla strony B2B z czytelną typografią i minimalistycznym układem treści",
         excerpt:
-          "W dobie identycznych stron wygenerowanych z jednego szablonu to typografia, oddech i konkretna treść budują pozycję eksperta.",
+          "Większość stron technologicznych wygląda dziś identycznie: ciemne tło, fioletowy gradient i latające kulki 3D. Zobacz, czemu prostota wygrywa zaufanie przedsiębiorców.",
         takeaways: [
-          "Decydenci B2B oceniają wiarygodność dostawcy w pierwszych 5 sekundach wizyty na stronie.",
-          "Jasna kompozycja editorial kieruje uwagę wprost na ofertę, dowody społeczne i wezwanie do działania.",
-          "Mniej zbędnych animacji oznacza szybsze ładowanie na telefonach i wyższą konwersję.",
+          "Właściciel firmy wyrabia sobie zdanie o Twojej stronie w kilka sekund, zanim w ogóle przewinie ekran.",
+          "Jasny, uporządkowany układ od razu prowadzi wzrok do konkretu: co robisz, dla kogo i jak się skontaktować.",
+          "Brak ciężkich animacji sprawia, że strona otwiera się błyskawicznie na telefonie w trasie.",
         ],
         sections: [
           {
-            heading: "Uwaga klienta biznesowego to najdroższy zasób",
+            heading: "Uwaga właściciela firmy jest za droga na zgadywanki",
             paragraphs: [
-              "Ciężkie efekty 3D i krzyczące banery często maskują brak konkretnej propozycji wartości. Właściciele MŚP szukają partnera, który potrafi myśleć klarownie i dowozić projekty na czas.",
-              "Estetyka editorial — inspirowana prasą biznesową i architekturą — komunikuje spokój, dojrzałość oraz wysoką kulturę wykonania.",
+              "Krzyczące banery i ciężkie animacje 3D bardzo często przykrywają jeden prosty fakt: firma nie potrafi w dwóch zdaniach powiedzieć, w czym pomaga. Przedsiębiorca nie szuka pokazu efektów specjalnych, tylko kogoś, kto myśli klarownie i dowozi robotę na czas.",
+              "Jasna estetyka inspirowana dobrą prasą i architekturą robi odwrotną rzecz. Daje spokój, oddech i wrażenie, że po drugiej stronie siedzą rzemieślnicy, a nie sprzedawcy obietnic.",
             ],
           },
         ],
@@ -434,6 +461,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       en: {
         categoryLabel: "Strategy & Design",
         title: "Why Minimalist Editorial Design Outperforms Cluttered Agency Websites",
+        imageAlt:
+          "Light minimalist editorial B2B website layout highlighting refined typography and generous whitespace",
         excerpt:
           "In a sea of lookalike dark templates, refined typography, generous whitespace, and clear prose signal genuine senior expertise.",
         takeaways: [
@@ -454,6 +483,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       de: {
         categoryLabel: "Strategie & Design",
         title: "Warum minimalistisches Editorial-Design im B2B mehr Vertrauen schafft",
+        imageAlt:
+          "Helles minimalistisches Editorial-Webdesign für B2B-Unternehmen mit klarer Typografie und Weißraum",
         excerpt:
           "Zwischen austauschbaren Standard-Templates signalisieren klare Typografie, Weißraum und präzise Inhalte echte Beratungskompetenz.",
         takeaways: [
@@ -474,6 +505,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       es: {
         categoryLabel: "Estrategia y Diseño",
         title: "Por qué el diseño editorial minimalista convierte mejor en B2B",
+        imageAlt:
+          "Diseño web editorial minimalista para empresas B2B con tipografía clara y amplio espacio visual",
         excerpt:
           "Frente a plantillas saturadas de efectos, la tipografía cuidada, el aire visual y los mensajes claros transmiten autoridad real.",
         takeaways: [

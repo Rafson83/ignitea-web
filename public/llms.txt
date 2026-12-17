@@ -1,0 +1,38 @@
+# Ignitea (ignitea.pl)
+
+> Ignitea is a European web & applied AI studio building interactive web applications, multilingual B2B websites, and practical AI automations (virtual proposal advisors, RAG knowledge assistants, CRM workflows) for small and medium-sized businesses (SMBs).
+
+- Website: https://ignitea.pl
+- Contact: kontakt@ignitea.pl
+- Languages: Polish (`/pl`), English (`/en`), German (`/de`), Spanish (`/es`)
+- Sitemap: https://ignitea.pl/sitemap.xml
+
+## Core Services
+
+- **Custom Web Applications (B2B Portals & MVPs)**: Replacing fragmented spreadsheets with fast Next.js / TypeScript web apps, client portals, booking flows, and ERP/billing integrations.
+- **Practical AI Automations for SMBs**: Interactive 24/7 AI proposal advisors, private Retrieval-Augmented Generation (RAG) internal knowledge search with citations, and automated CRM lead qualification.
+- **Multilingual Editorial B2B Websites**: High-performance, SEO-architected company sites in PL, EN, DE, and ES designed for European B2B expansion.
+
+## Key Pages
+
+- [Home (PL)](https://ignitea.pl/pl) | [Home (EN)](https://ignitea.pl/en) | [Home (DE)](https://ignitea.pl/de) | [Home (ES)](https://ignitea.pl/es)
+- [Portfolio (PL)](https://ignitea.pl/pl/portfolio) | [Portfolio (EN)](https://ignitea.pl/en/portfolio)
+- [Virtual AI Advisor & Brief Generator (PL)](https://ignitea.pl/pl/advisor) | [AI Advisor (EN)](https://ignitea.pl/en/advisor)
+- [Blog (PL)](https://ignitea.pl/pl/blog) | [Blog (EN)](https://ignitea.pl/en/blog)
+- [Privacy Policy (PL)](https://ignitea.pl/pl/privacy) | [Privacy Policy (EN)](https://ignitea.pl/en/privacy)
+
+## Featured Case Studies
+
+- [NordBaltic Logistics — B2B Freight Ordering & Tracking Portal](https://ignitea.pl/en/portfolio/nordbaltic-b2b-portal)
+- [Solaris Energy Systems — 24/7 AI Proposal Advisor & Lead Qualification](https://ignitea.pl/en/portfolio/solaris-ai-quote-advisor)
+- [Atelier Vermeer & Partners — Four-Language Editorial Architecture Website](https://ignitea.pl/en/portfolio/atelier-vermeer-editorial-site)
+- [MedCare Private Clinics — Clinic Booking & Patient Care Web Application](https://ignitea.pl/en/portfolio/medcare-patient-scheduling-app)
+- [LexBridge Advisory — Private AI Knowledge Assistant (RAG)](https://ignitea.pl/en/portfolio/lexbridge-internal-ai-knowledge)
+- [Krono Precision Components — Export Website with Interactive B2B Spec Catalog](https://ignitea.pl/en/portfolio/krono-industrial-export-site)
+
+## Selected Articles
+
+- [5 Practical AI Implementations for SMBs That Pay Back Within One Quarter](https://ignitea.pl/en/blog/practical-ai-for-smbs-roi)
+- [When Spreadsheets Hold You Back: A Pragmatic Guide to Custom Web Apps for SMBs](https://ignitea.pl/en/blog/when-smb-needs-custom-web-app)
+- [Multilingual Websites (PL, EN, DE, ES): Winning B2B Clients Across Europe](https://ignitea.pl/en/blog/multilingual-seo-european-expansion)
+- [Why Minimalist Editorial Design Outperforms Cluttered Agency Websites](https://ignitea.pl/en/blog/editorial-design-builds-b2b-trust)

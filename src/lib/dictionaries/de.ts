@@ -260,7 +260,7 @@ export const de: Dictionary = {
     modeSmart: "Ignitea Strategie-Engine (bereit)",
     modeAi: "Gemini KI-Verfeinerung (aktiv)",
     modeAiHint:
-      "Hybrid-Modus: Kalkulation und Struktur laufen sofort lokal; mit GEMINI_API_KEY in .env.local ergänzt Gemini KI eine vertiefte Zusammenfassung.",
+      "Kalkulation und Struktur laufen sofort; im aktiven KI-Modus wird die Zusammenfassung zusätzlich durch ein Sprachmodell angepasst. Alle Angaben sind unverbindliche Schätzungen.",
     steps: {
       business: "1. Unternehmen",
       scope: "2. Was wir bauen",

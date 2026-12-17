@@ -15,6 +15,7 @@ export interface PortfolioItem {
     Locale,
     {
       title: string;
+      imageAlt: string;
       sector: string;
       summary: string;
       challenge: string;
@@ -38,22 +39,26 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     locales: {
       pl: {
         title: "Portal zamówień i śledzenia przesyłek B2B",
+        imageAlt:
+          "Interfejs dedykowanego portalu B2B do zamawiania i śledzenia przesyłek zaprojektowany przez Ignitea dla NordBaltic Logistics",
         sector: "Logistyka i spedycja międzynarodowa",
         summary:
-          "Dedykowana aplikacja webowa zastępująca 14 arkuszy Excel jednym panelem klienta z automatyczną wyceną frachtu i podglądem dokumentów CMR.",
+          "Jedna aplikacja webowa zamiast 14 osobnych arkuszy Excela. Klienci sami wyceniają fracht i pobierają dokumenty CMR o dowolnej porze.",
         challenge:
-          "Zespół spedycyjny tracił ponad 20 godzin tygodniowo na ręczne odpowiadanie na maile o status ładunków i tworzenie powtarzalnych wycen w arkuszach.",
+          "Spedytorzy tracili ponad 20 godzin w tygodniu na odpisywanie na te same maile («gdzie jest moje auto?») i ręczne składanie wycen w arkuszach.",
         solution:
-          "Zaprojektowaliśmy szybki portal B2B z rolami dla klientów i spedytorów, kalkulatorem stawek w czasie rzeczywistym oraz integracją z systemem ERP i fakturowaniem.",
+          "Zbudowaliśmy szybki portal B2B z osobnymi widokami dla klientów i spedytorów, kalkulatorem stawek na żywo oraz spięciem z ERP i fakturowaniem.",
         timeline: "7 tygodni",
         metrics: [
-          { value: "-64%", label: "czasu obsługi zapytań" },
+          { value: "-64%", label: "czasu na obsługę zapytań" },
           { value: "380+", label: "aktywnych firm B2B" },
-          { value: "99.9%", label: "dostępności platformy" },
+          { value: "99.9%", label: "dostępności systemu" },
         ],
       },
       en: {
         title: "B2B Freight Ordering & Tracking Portal",
+        imageAlt:
+          "Bespoke B2B freight ordering and shipment tracking web application interface built by Ignitea for NordBaltic Logistics",
         sector: "International Logistics & Forwarding",
         summary:
           "A bespoke web application replacing 14 fragmented spreadsheets with a unified client portal featuring instant freight quotes and CMR document access.",
@@ -70,6 +75,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "B2B-Frachtbuchungs- und Tracking-Portal",
+        imageAlt:
+          "Benutzeroberfläche des B2B-Frachtbuchungs- und Sendungsverfolgungsportals von Ignitea für NordBaltic Logistics",
         sector: "Internationale Logistik & Spedition",
         summary:
           "Maßgeschneiderte Webanwendung, die 14 Excel-Tabellen durch ein zentrales Kundenportal mit sofortiger Frachtkalkulation und CMR-Dokumenten ersetzt.",
@@ -86,6 +93,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Portal B2B de Pedidos y Seguimiento Logístico",
+        imageAlt:
+          "Interfaz del portal web B2B de pedidos y seguimiento de envíos diseñado por Ignitea para NordBaltic Logistics",
         sector: "Logística Internacional y Transporte",
         summary:
           "Aplicación web a medida que sustituye 14 hojas de cálculo por un portal unificado con cotización instantánea de fletes y acceso a documentos CMR.",
@@ -113,23 +122,27 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     featured: true,
     locales: {
       pl: {
-        title: "Wirtualny Doradca AI i Kwalifikacja Leadów 24/7",
+        title: "Wirtualny doradca AI i kwalifikacja leadów 24/7",
+        imageAlt:
+          "Wizualizacja wirtualnego doradcy AI do kwalifikacji leadów B2B i kalkulacji ROI dla Solaris Energy Systems",
         sector: "OZE i instalacje przemysłowe dla firm",
         summary:
-          "Inteligentny asystent na stronie B2B, który analizuje profil zużycia energii firmy, generuje wstępny raport ROI i zapisuje zakwalifikowany brief w HubSpot.",
+          "Asystent na stronie B2B, który sprawdza profil zużycia energii firmy, liczy wstępny zwrot z inwestycji i wrzuca gotowy brief prosto do HubSpota.",
         challenge:
-          "Handlowcy otrzymywali dziesiątki niekompletnych zapytań z formularza kontaktowego, przez co pierwsza sensowna rozmowa trwała zbyt długo.",
+          "Handlowcy tonęli w niekompletnych formularzach w stylu «proszę o wycenę fotowoltaiki», przez co na pierwszą konkretną rozmowę trzeba było czekać kilka dni.",
         solution:
-          "Wdrożyliśmy wirtualnego doradcę opartego o bazę wiedzy technicznej firmy (RAG) z automatycznym eksportem briefu ofertowego PDF i synchronizacją CRM.",
+          "Wdrożyliśmy doradcę opartego na bazie technicznej firmy (RAG), z gotowym briefem PDF do pobrania i automatycznym wpisem w CRM.",
         timeline: "5 tygodni",
         metrics: [
           { value: "+142%", label: "zakwalifikowanych leadów" },
           { value: "3 min", label: "do wstępnej wyceny" },
-          { value: "4x", label: "szybszy czas reakcji" },
+          { value: "4x", label: "szybsza reakcja sprzedaży" },
         ],
       },
       en: {
         title: "24/7 AI Proposal Advisor & Lead Qualification",
+        imageAlt:
+          "Interactive 24/7 AI proposal advisor and B2B lead qualification workflow designed by Ignitea for Solaris Energy Systems",
         sector: "Commercial Solar & Energy Systems",
         summary:
           "An interactive AI advisor on a B2B website that evaluates commercial energy profiles, generates an ROI brief, and syncs qualified leads into HubSpot.",
@@ -146,6 +159,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "24/7 KI-Angebotsberater & Lead-Qualifizierung",
+        imageAlt:
+          "Interaktiver KI-Angebotsberater zur automatisierten B2B-Lead-Qualifizierung für Solaris Energy Systems von Ignitea",
         sector: "Gewerbliche Solarsysteme & Energie",
         summary:
           "Interaktiver KI-Berater auf der B2B-Website, der Verbrauchsprofile auswertet, ein ROI-Briefing erstellt und qualifizierte Kontakte an HubSpot übergibt.",
@@ -162,6 +177,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Asesor Virtual de IA y Cualificación de Leads 24/7",
+        imageAlt:
+          "Flujo de asesor virtual con IA para cualificación de leads B2B y reportes ROI creado por Ignitea para Solaris Energy Systems",
         sector: "Energía Solar y Sistemas Industriales",
         summary:
           "Asistente de IA en la web B2B que analiza el perfil energético de cada empresa, genera un brief de retorno y sincroniza los leads con HubSpot.",
@@ -189,23 +206,27 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     featured: true,
     locales: {
       pl: {
-        title: "Wielojęzyczna strona editorial dla pracowni architektury",
+        title: "Czterojęzyczna strona dla pracowni architektury",
+        imageAlt:
+          "Minimalistyczna, wielojęzyczna strona internetowa w stylu editorial zaprojektowana przez Ignitea dla pracowni Atelier Vermeer & Partners",
         sector: "Architektura i inwestycje premium",
         summary:
-          "Minimalistyczna, czterojęzyczna strona wizerunkowa (PL/EN/DE/ES) prezentująca portfolio realizacji komercyjnych z wynikiem 99/100 w Lighthouse.",
+          "Czysta, szybka strona w czterech językach (PL, EN, DE, ES), która pokazuje komercyjne projekty pracowni bez czekania na ładowanie zdjęć (99/100 w Lighthouse).",
         challenge:
-          "Dotychczasowa strona ładowała się ponad 6 sekund i nie oddawała klasy projektów pracowni podczas przetargów w Niemczech i Hiszpanii.",
+          "Poprzednia strona otwierała się ponad 6 sekund i przy przetargach w Niemczech czy Hiszpanii wyglądała po prostu słabiej niż same projekty pracowni.",
         solution:
-          "Stworzyliśmy architekturę editorial z naciskiem na typografię, błyskawiczne przełączanie języków, zoptymalizowane media i techniczne SEO.",
+          "Postawiliśmy na spokojny układ redakcyjny, dopracowaną typografię, osobne ścieżki językowe i lekkie pliki zdjęć z pełnym SEO technicznym.",
         timeline: "4 tygodnie",
         metrics: [
-          { value: "99/100", label: "wynik Performance" },
-          { value: "+88%", label: "zapytań zagranicznych" },
-          { value: "0.7s", label: "czas pierwszego renderu" },
+          { value: "99/100", label: "wynik szybkości" },
+          { value: "+88%", label: "zapytań z zagranicy" },
+          { value: "0.7s", label: "pierwszy widok strony" },
         ],
       },
       en: {
         title: "Four-Language Editorial Website for Architecture Studio",
+        imageAlt:
+          "Minimalist four-language editorial flagship website crafted by Ignitea for Atelier Vermeer & Partners",
         sector: "Architecture & Commercial Interiors",
         summary:
           "A minimalist multilingual flagship website (PL/EN/DE/ES) showcasing commercial developments with a 99/100 Lighthouse performance score.",
@@ -222,6 +243,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "Viersprachige Editorial-Website für Architekturbüro",
+        imageAlt:
+          "Minimalistische viersprachige Editorial-Website von Ignitea für das Architekturbüro Atelier Vermeer & Partners",
         sector: "Architektur & Gewerbeimmobilien",
         summary:
           "Minimalistische, viersprachige Markenwebsite (PL/EN/DE/ES) für gewerbliche Großprojekte mit 99/100 Punkten im Lighthouse-Performance-Test.",
@@ -238,6 +261,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Web Editorial en 4 Idiomas para Estudio de Arquitectura",
+        imageAlt:
+          "Sitio web editorial minimalista en cuatro idiomas desarrollado por Ignitea para Atelier Vermeer & Partners",
         sector: "Arquitectura e Interiorismo Comercial",
         summary:
           "Sitio corporativo minimalista en cuatro idiomas (PL/EN/DE/ES) para presentar proyectos comerciales con puntuación 99/100 en Lighthouse.",
@@ -265,23 +290,27 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     featured: false,
     locales: {
       pl: {
-        title: "Aplikacja rezerwacji wizyt i panel pacjenta",
+        title: "Rezerwacja wizyt online i panel pacjenta",
+        imageAlt:
+          "Aplikacja webowa do rezerwacji wizyt lekarskich online i obsługi pacjenta stworzona dla sieci MedCare Private Clinics",
         sector: "Sieć klinik prywatnych",
         summary:
-          "Responsywna aplikacja webowa z rezerwacją online, automatycznymi przypomnieniami SMS i bezpiecznym udostępnianiem zaleceń po wizycie.",
+          "Wygodna aplikacja na telefon i komputer: pacjent umawia wizytę w 3 kliknięcia, dostaje SMS przed terminem i odbiera zalecenia lekarskie w panelu.",
         challenge:
-          "Rejestracja telefoniczna była przeciążona, a odsetek nieodwołanych wizyt sięgał 19% miesięcznie.",
+          "Telefony w rejestracji dzwoniły bez przerwy, a prawie co piąta umówiona wizyta (19%) kończyła się pustym gabinetem bez odwołania.",
         solution:
-          "Zbudowaliśmy intuicyjną rezerwację w 3 kliknięciach z przedpłatami online, panelem lekarza oraz automatycznymi przypomnieniami SMS/e-mail.",
+          "Zaprojektowaliśmy prostą rezerwację z opcją przedpłaty, kalendarzem dla lekarzy i automatycznymi przypomnieniami SMS oraz e-mail.",
         timeline: "6 tygodni",
         metrics: [
           { value: "-52%", label: "nieodwołanych wizyt" },
-          { value: "71%", label: "rezerwacji online" },
-          { value: "4.9/5", label: "ocena pacjentów" },
+          { value: "71%", label: "wizyt umawianych online" },
+          { value: "4.9/5", label: "ocena od pacjentów" },
         ],
       },
       en: {
         title: "Clinic Booking & Patient Care Web Application",
+        imageAlt:
+          "Responsive clinic appointment booking and patient care web application engineered by Ignitea for MedCare Private Clinics",
         sector: "Private Healthcare Clinics",
         summary:
           "A responsive web app featuring 3-step appointment scheduling, automated SMS reminders, and secure post-visit summaries.",
@@ -298,6 +327,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "Web-App für Terminbuchung & Patientenportal",
+        imageAlt:
+          "Webanwendung für Online-Terminbuchung und Patientenportal entwickelt von Ignitea für MedCare Private Clinics",
         sector: "Private Fachkliniken",
         summary:
           "Responsive Webanwendung mit 3-Klick-Terminbuchung, automatischen SMS-Erinnerungen und sicherem Befundportal.",
@@ -314,6 +345,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Aplicación Web de Reservas y Portal del Paciente",
+        imageAlt:
+          "Aplicación web de reserva de citas médicas y portal del paciente creada por Ignitea para MedCare Private Clinics",
         sector: "Red de Clínicas Privadas",
         summary:
           "Aplicación responsiva con reserva en 3 pasos, recordatorios automáticos por SMS y entrega segura de recomendaciones médicas.",
@@ -341,23 +374,27 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     featured: false,
     locales: {
       pl: {
-        title: "Prywatny asystent wiedzy AI (RAG) dla doradców",
+        title: "Prywatna wyszukiwarka wiedzy AI (RAG) dla doradców",
+        imageAlt:
+          "Bezpieczny asystent wiedzy AI z wyszukiwaniem semantycznym RAG i cytowaniami źródeł dla LexBridge Advisory",
         sector: "Doradztwo podatkowe i prawne",
         summary:
-          "Bezpieczna wyszukiwarka semantyczna przeszukująca 12 000 wewnętrznych opinii i wzorów umów z dokładnymi cytowaniami źródła.",
+          "Zamknięta wyszukiwarka AI przeszukująca 12 000 wewnętrznych opinii i wzorów umów. Każda odpowiedź ma dokładny link do strony dokumentu.",
         challenge:
-          "Młodsi konsultanci spędzali godziny na szukaniu wcześniejszych interpretacji w rozproszonych folderach na dysku sieciowym.",
+          "Młodsi konsultanci potrafili spędzić pół dnia na szukaniu dawnych interpretacji w dziesiątkach zagnieżdżonych folderów na dysku sieciowym.",
         solution:
-          "Wdrożyliśmy zamknięty system RAG z kontrolą uprawnień, indeksacją PDF/DOCX oraz precyzyjnymi odnośnikami do stron dokumentów.",
+          "Wdrożyliśmy prywatny system RAG z kontrolą dostępu, indeksowaniem PDF i DOCX oraz obowiązkowym wskazaniem źródła przy każdej odpowiedzi.",
         timeline: "5 tygodni",
         metrics: [
-          { value: "6h/tyg.", label: "oszczędności na osobę" },
-          { value: "12k+", label: "zaindeksowanych dokumentów" },
-          { value: "100%", label: "cytowań źródłowych" },
+          { value: "6h/tyg.", label: "odzyskane na osobę" },
+          { value: "12k+", label: "zaindeksowanych plików" },
+          { value: "100%", label: "odpowiedzi ze źródłem" },
         ],
       },
       en: {
         title: "Private AI Knowledge Assistant (RAG) for Advisors",
+        imageAlt:
+          "Private RAG semantic knowledge search platform with source citations built by Ignitea for LexBridge Advisory",
         sector: "Tax & Legal Advisory",
         summary:
           "A secure semantic search assistant indexing 12,000 internal memos and contract templates with exact page-level citations.",
@@ -374,6 +411,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "Privater KI-Wissensassistent (RAG) für Kanzleien",
+        imageAlt:
+          "Geschützter KI-Wissensassistent mit semantischer RAG-Suche und Quellenbelegen für LexBridge Advisory",
         sector: "Steuer- & Rechtsberatung",
         summary:
           "Sichere semantische Suche über 12.000 interne Gutachten und Vertragsvorlagen inklusive exakter Seitenangaben.",
@@ -390,6 +429,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Asistente Privado de Conocimiento IA (RAG)",
+        imageAlt:
+          "Asistente privado de búsqueda semántica con IA (RAG) y citas verificables diseñado por Ignitea para LexBridge Advisory",
         sector: "Asesoría Fiscal y Legal",
         summary:
           "Buscador semántico seguro sobre 12.000 informes internos y plantillas contractuales con citas exactas de cada página.",
@@ -417,23 +458,27 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     featured: false,
     locales: {
       pl: {
-        title: "Strona eksportowa z interaktywnym katalogiem B2B",
+        title: "Strona eksportowa z interaktywnym katalogiem CNC",
+        imageAlt:
+          "Wielojęzyczna strona eksportowa B2B z interaktywnym katalogiem części CNC i formularzem RFQ dla Krono Precision Components",
         sector: "Produkcja precyzyjna i eksport do DACH",
         summary:
-          "Nowoczesna platforma ofertowa dla producenta części CNC z filtrowaniem parametrów technicznych i szybkim formularzem RFQ.",
+          "Przejrzysta strona ofertowa dla producenta części CNC z filtrowaniem parametrów technicznych i szybkim formularzem zapytania ofertowego (RFQ).",
         challenge:
-          "Klienci z Niemiec nie mogli znaleźć specyfikacji technicznych online i rezygnowali na rzecz większych dostawców.",
+          "Kupcy z Niemiec nie mogli znaleźć na starej stronie dokładnych tolerancji i kart technicznych, więc szli do większej konkurencji.",
         solution:
-          "Zaprojektowaliśmy czystą, inżynieryjną stronę w językach PL/EN/DE z błyskawicznym wyszukiwaniem komponentów i kartami PDF.",
+          "Zaprojektowaliśmy konkretną, techniczną stronę po polsku, angielsku i niemiecku z szybkim filtrem części i kartami PDF do pobrania.",
         timeline: "4 tygodnie",
         metrics: [
           { value: "+115%", label: "zapytań ofertowych RFQ" },
           { value: "3 rynki", label: "PL / DE / EN" },
-          { value: "2.1x", label: "czas na stronie" },
+          { value: "2.1x", label: "dłuższy czas na stronie" },
         ],
       },
       en: {
         title: "Export Website with Interactive B2B Spec Catalog",
+        imageAlt:
+          "Multilingual B2B export website with parametric CNC component catalog and RFQ workflow for Krono Precision Components",
         sector: "Precision Manufacturing & DACH Export",
         summary:
           "A crisp product-discovery website for a CNC manufacturer featuring parametric spec filters and streamlined RFQ submission.",
@@ -450,6 +495,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       de: {
         title: "Export-Website mit interaktivem B2B-Katalog",
+        imageAlt:
+          "Dreisprachige B2B-Export-Website mit interaktivem CNC-Produktkatalog und RFQ-Anfrage für Krono Precision Components",
         sector: "Präzisionsfertigung & DACH-Export",
         summary:
           "Klare Produktplattform für einen CNC-Fertiger mit technischer Filterung und direkter Angebotsanfrage (RFQ).",
@@ -466,6 +513,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       },
       es: {
         title: "Sitio de Exportación con Catálogo Técnico B2B",
+        imageAlt:
+          "Web multilingüe de exportación con catálogo técnico interactivo de piezas CNC para Krono Precision Components",
         sector: "Fabricación de Precisión y Exportación",
         summary:
           "Plataforma comercial para un fabricante CNC con filtros paramétricos de especificaciones y solicitud rápida de presupuesto (RFQ).",

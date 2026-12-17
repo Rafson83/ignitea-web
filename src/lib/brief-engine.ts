@@ -562,21 +562,25 @@ export function generateDeterministicBrief(input: BriefInput): GeneratedBrief {
   };
 }
 
-export function briefToMarkdown(brief: GeneratedBrief, labels: {
-  documentTitle: string;
-  preparedFor: string;
-  preparedBy: string;
-  referenceId: string;
-  dateLabel: string;
-  executiveSummary: string;
-  recommendedArchitecture: string;
-  scopeAndDeliverables: string;
-  aiCapabilities: string;
-  timelineRoadmap: string;
-  investmentEstimate: string;
-  kpisAndSuccess: string;
-  nextSteps: string;
-}): string {
+export function briefToMarkdown(
+  brief: GeneratedBrief,
+  labels: {
+    documentTitle: string;
+    preparedFor: string;
+    preparedBy: string;
+    referenceId: string;
+    dateLabel: string;
+    executiveSummary: string;
+    recommendedArchitecture: string;
+    scopeAndDeliverables: string;
+    aiCapabilities: string;
+    timelineRoadmap: string;
+    investmentEstimate: string;
+    kpisAndSuccess: string;
+    nextSteps: string;
+  },
+  legalNotes?: { disclaimer: string; aiDisclosure?: string }
+): string {
   const lines: string[] = [
     `# ${labels.documentTitle}`,
     "",
@@ -610,7 +614,16 @@ export function briefToMarkdown(brief: GeneratedBrief, labels: {
     ...brief.nextSteps.map((item, idx) => `${idx + 1}. ${item}`),
     "",
     "---",
-    "Ignitea.pl · Interaktywne Aplikacje Webowe i Praktyczne AI dla MŚP · kontakt@ignitea.pl",
+    ...(legalNotes
+      ? [
+          legalNotes.disclaimer,
+          ...(brief.engine === "gemini-ai" && legalNotes.aiDisclosure
+            ? [legalNotes.aiDisclosure]
+            : []),
+          "",
+        ]
+      : []),
+    "Ignitea.pl · kontakt@ignitea.pl",
   ];
 
   return lines.join("\n");

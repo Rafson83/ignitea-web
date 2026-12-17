@@ -48,6 +48,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
         <Link
           href={`/${locale}`}
           onClick={() => setMobileOpen(false)}
+          aria-label={`Ignitea — ${dict.meta.title}`}
           className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
         >
           <IgniteaLogo />
